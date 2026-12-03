@@ -396,3 +396,196 @@ These are the textbook version of point 4 of the recency logic: by the time an o
   - Forrester, KuppingerCole and SoftwareReviews on CRWD/ZS overlap
   - Analyst actions on BILL (tipranks/The Fly, goldesel.de)
 - Prices: Yahoo Finance chart API, 3 Dec 2026; 13-week T-bill from ^IRX.
+
+---
+
+## Addendum (3 Dec 2026, after the PM review): supersedes Stage 4–7 figures for BILL
+
+The revised memo uses the numbers below. Scripts are in `scripts/` (`tree.py`, `tree2.py`, `event.py`, `valuation.py`, `val2.py`, `sr.py`, `cmp.py`). Five-year price history is in `data/prices_5y/`.
+
+### A1. Activists (affects bump risk and break price)
+- **Elliott:** ≥5%. BILL closed +10.4% on 5 Sep 2025 (46.69 → 51.54) on the news.
+- **Starboard:** 8.5% in late Sep 2025. A cooperation agreement in Oct 2025 gave it 1 board seat and a role in choosing 3 further independent directors.
+- **Barington:** Dec 2025, pushing for a sale.
+- **Support agreements** for the deal: Starboard and Lacerte (% UNVERIFIED). These lower the risk of a failed vote and of a holdout bump, but usually fall away if a superior proposal arrives.
+- **"Clean" pre-activist date:** 4 Sep 2025, close $46.69.
+
+### A2. AP-automation market and antitrust (EST unless cited)
+
+**Segments**
+- **Small business:** BILL (~479k businesses; FY26 total payment volume $371bn; revenue $1.65bn), Intuit QuickBooks Bill Pay, Melio, Ramp, Brex.
+- **Mid-market:** AvidXchange (~8,500 buyers, 1.35m suppliers, $84bn payment volume in 2024, revenue ~$450m), Tipalti, Stampli, Corpay AP, Bottomline, Medius, Esker.
+- **Enterprise:** Coupa, SAP.
+- **Review-site mix:** G2 reviewers are 51% mid-market for AvidXchange and 64% small business for BILL, so overlap sits at the seam.
+
+**Ownership**
+- AvidXchange: TPG majority. Corpay holds ~34–35% (about $550–578m), and the EU treated it as joint control. Corpay's option to buy the rest is dated 2028.
+- BILL: Corpay invests $1.1bn for ~1/3, with an option dated 2030.
+
+**Theories of harm**
+1. Common control of AvidXchange and BILL, plus Corpay's own AP product.
+2. Supplier-side card-network leverage.
+3. Section 8 board interlocks and information flow. Precedent: the FTC's Beretta–Ruger consent order of 16 Sep 2026 (board-nomination limits, not a block).
+
+**Defences**
+- Fragmented market.
+- BILL lost 3% of its customers in FY26.
+- AvidXchange closed in ~5 months; the EU used its simplified procedure.
+- The agencies could defer review to Corpay's option exercises.
+
+**Antitrust probabilities (all EST)**
+
+| Path | Probability |
+|---|---|
+| Clean at the first wait | 55% |
+| Pull-and-refile, then clean | 10% |
+| **Second request** | **35%** |
+| → then cleared | 58% of 35% |
+| → consent order | 30% of 35% |
+| → challenged or abandoned | 12% of 35% (≈ 3.9% of the total) |
+
+**Reviewing agency:** FTC or DOJ, unknown. HSR filing date: UNVERIFIED.
+
+### A3. Outcome tree (`tree.py`, break price $52.50)
+- **Overall:** P(close at $63.25) 87.8%, P(bump) 5% ($66: 4%, $73: 1%), P(break) 7.2%.
+- **Break components:**
+  - vote 0.9%;
+  - MAE/financing/other 1.4%;
+  - licence/foreign 0.9%;
+  - antitrust 3.9%.
+- **Close-date assumptions in the no-second-request branch:**
+  - end-Mar 5%;
+  - end-Apr 40% (the 162-day AvidXchange licensing precedent gives ~30 Apr);
+  - late May 25% (the 180-day mechanic, ~18 May);
+  - Jul–Aug 28.5%;
+  - licence failure 1.5%.
+- **With a second request:** cleared ~0.92 years; consent ~1.10 years (past the 19 Nov 2027 outside date; extension UNVERIFIED).
+- **Hold-to-resolution EV:** +1.26% of the position. P(loss) 47%. Expected holding period 0.63 years.
+- **Contributions to EV:** breaks +1.26%; late closes +0.58%; bumps −0.39%; early closes −0.19%.
+- **Fair value of BILL:** $61.09 (probability-weighted, discounted at 4.21%), −1.4% against $61.94.
+- **Borrow-fee sensitivity (hold):**
+
+| Borrow fee | EV | Carry break-even |
+|---|---|---|
+| 0.3% | +0.94% | 0.54 years |
+| 1% | +0.50% | 0.66 years |
+| 2% | −0.13% | 0.96 years |
+| 3% | −0.76% | — |
+
+  These were computed at the $55.24 break price. They are slightly better at $52.50.
+- **After a clean HSR and a passed vote** (BILL ≈ $62.29): the conditional EV of continuing to hold is **−0.22%**, so exit.
+
+### A4. The 10-week trade (`event.py`, `sr.py`)
+- **Second-request repricing.** Assumptions: market P(close) falls to 84–92%; arbs demand 5–8%; close ~0.75 years later. This gives a BILL price of $58.08–60.15, so the short makes **+3.7% to +7.1%** including $0.51 of rebate.
+- **Clean expiry:** BILL ≈ $62.24–62.34, short ≈ +0.2–0.3%.
+- **EV:** **+1.1% to +2.2%** of the position (break price $52.50). On 50% margin that is **+2.3% to +4.5% above T-bills over ~0.21 years**.
+- **Re-shorting after a second request is worth it only if BILL stays above ~$59.8–60.6** (spread below ~4.4–5.8%).
+
+### A5. Carry mechanics (for the PM)
+- **Cash short.** The proceeds are collateral at the prime broker and earn the rebate: overnight/T-bill rate minus borrow fee minus broker spread, about 3.91% assumed. Margin (50% under Reg T) is our own capital and still earns T-bills.
+- **On the capital used:** an on-time close (0.54 years) earns 2.27% against 2.27% of T-bills, so zero excess. Aug-27 close: +1.6% excess. Nov-27: +3.3%. Feb-27: −2.6%. At a 3% fee, on time: −2.9%.
+- **Hedged ZS/CRWD pair.** The proceeds fund the CRWD long, so no idle cash earns interest. Net financing is −0.4% to −0.9% a year. Cost if the deal closes: −2.75% to −3.3%.
+
+### A6. ZS/CRWD comparison (`cmp.py`)
+- **Spread:** 2.30% at the open; 1.98% intraday (CRWD +14%). It was 3.46% on 23 Nov.
+- **Hedge mechanics:** a Nasdaq 20% issuance cap cuts the ratio and pays the difference in cash, so there is no CRWD shareholder vote. That can change the hedge ratio.
+- **Payoffs:** −2.85% if the deal closes; +23.2% (relative break) to +30.9% (with haircut) if it breaks. Break-even P(break) 8.5–10.9%.
+- **EV:**
+
+| P(break) | EV |
+|---|---|
+| 10% | −0.3% to +0.5% |
+| 13% | +0.5% to +1.5% |
+| 16% | +1.3% to +2.5% |
+| 20% | +2.3% to +3.9% |
+
+- **EV ÷ volatility, annualised:** about 0.13–0.19, against about 0.40 for BILL.
+
+### A7. Valuation: break price without the deal and without activists (`valuation.py`, `val2.py`)
+
+**BILL inputs**
+- FY27 guidance (5 Nov 2026), net of rewards: revenue $1,433.5–1,463.5m; non-GAAP operating income $466–486m; non-GAAP net income $409–425m; EPS $3.99–4.15.
+- Stock-based compensation ~$185m.
+- Q1 FY27 FCF $82.9m.
+- Rolled forward one quarter at 12.5% growth, next-twelve-months: revenue ~$1,492m; EBITDA ~$531m (includes **$40m of D&A, ASSUMED**); EPS ~$4.19.
+- Net cash +$82m: $1,936m cash and short-term investments, less the 2027 notes $123.5m, 2030 notes $1.4bn (conversion price $119.45, treated as debt) and $330m revolver.
+- 94.9m diluted shares (= $6.0bn / $63.25).
+- **Interest on customer funds ≈ $150m a year (ASSUMED).** It is valued at 5.5x because it is rate-sensitive, which takes about $8.60 a share off value.
+
+**BILL multiples at different prices**
+
+| Price | EV/NTM EBITDA |
+|---|---|
+| $63.25 | 11.1x |
+| $61.94 | 10.9x |
+| $54.48 | 9.6x |
+| $46.69 | 8.2x |
+
+**Peer basket** (2 Dec 2026 closes; EV / CY26 adjusted EBITDA)
+
+| Peer | EV/EBITDA | Data caveat |
+|---|---|---|
+| Corpay | 12.2x | Net debt ~$8.2bn, a third-party debt calculation; EBITDA = Q3 × 4 |
+| Paymentus | 20.8x | Shares as of Feb-26 |
+| Remitly | 9.7x | Net cash as of Mar-26 |
+| Flywire | 13.7x | Debt UNVERIFIED, set to 0; EBITDA ≈ $772m RLAS × 23.3% |
+| BlackLine | 8.2x | D&A ASSUMED $25m |
+| Marqeta | 7.3x | Share count approximate after split |
+| **Median / growth-regressed (at 12.5%)** | **10.9x / 11.3x** | |
+
+**Exclusions and P/E basis**
+- Payoneer is excluded: it is being acquired by Nuvei.
+- Intuit is used on P/E only. Its FY27 non-GAAP EPS now **includes** stock comp. The ex-SBC estimate is ~$28.0 (GAAP $20.24 plus the FY26 gap of $7.81), giving 9.9x.
+- Corpay is on 16.5x CY26 adjusted EPS of $28.0.
+
+**Methods → weights**
+
+| Method | Value | Weight |
+|---|---|---|
+| EV/EBITDA, float haircut | $53.48–54.88 | 40% |
+| P/E | $55.35 | 25% |
+| Relative P/E vs 4 Sep 25 (BILL 21.4x on ~$2.18 EPS, an ASSUMED Aug-25 expectation, vs peers 22.0x) | $53.98 | 15% |
+| Roll-forward of $46.69 (peer median −7.0%, equal-weight −0.2%, IGV −6.0%) | $43.42–46.60 | 20% |
+| **Weighted standalone value** | **$52.55** | |
+
+- **Ranges:** bear ~$43 (bottom-quartile multiple or clean-date anchor); bull ~$55 (median multiple, no float haircut, offset by broken-deal pressure). A broken deal adds 0–10% of pressure, giving $47–52.50.
+- **DCF cross-check** (10 years, growth fading 12% → 3%, terminal 3%):
+
+| Stock-comp treatment | 9% WACC | 10% WACC | 11% WACC |
+|---|---|---|---|
+| Ignored | $90 | $77 | $67 |
+| Half deducted | $66 | $56 | $49 |
+| Fully deducted | $42 | $36 | $31 |
+
+**Peer price returns, 4 Sep 25 → 2 Dec 26**
+
+| | Return |
+|---|---|
+| Intuit | −58.6% |
+| Corpay | +44.7% |
+| Paymentus | −7.0% |
+| Flywire | +80.8% |
+| BlackLine | −49.0% |
+| Marqeta | −30.7% |
+| Remitly | +18.6% |
+| IGV | −6.0% |
+| BILL | +32.6% |
+
+**Activist and sale premium** in the 13-Nov pre-leak price ($54.48): about **+3.7%** over the $52.55 comps value.
+
+### A8. Additional sources (this addendum)
+- **BILL:** Q1 FY27 release (bill.com, 5 Nov 2026); FY26 results and 10-K; Q1 FY26 release; Quartr summary.
+- **Activists:** Hedgeweek and Fool (Starboard), Benzinga (Elliott), Baptista Research (Barington).
+- **TPG/Corpay–AvidXchange:** Corpay newsroom and 10-K; EU simplified-procedure clearance (ieu-monitoring).
+- **Interlock precedent:** FTC Beretta–Ruger complaint; Harvard Law forum; Baker McKenzie.
+- **Market positioning:** G2 (AvidXchange vs BILL); Tipalti and Ramp comparison pages; Sacra (Ramp).
+- **Peers:**
+  - Corpay Q3 2026 (corpay.com, finsee.ai)
+  - Intuit Q1 FY27 and FY26 (finviz)
+  - Paymentus Q3 2026 (BusinessWire)
+  - Remitly Q3 2026 (SEC 8-K) and Trefis
+  - Flywire Q3 2026 and FY25 annual report
+  - BlackLine Q3 2026 and Q2 10-Q
+  - Marqeta Q3 2026 and stockanalysis
+  - Payoneer–Nuvei (MarketScale)
+- **ZS/CRWD:** CRWD 10-Q (Oct-26), StockTitan, Technology Magazine, The Paypers, mean.ceo.
