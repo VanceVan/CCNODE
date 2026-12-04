@@ -108,7 +108,8 @@ Volume-share proxy, `scripts/overlap.py`. Shares other than BILL's are estimates
 
 ## 7. What this does to the probabilities
 
-- **P(second request): 42% (v3) → 50% (base), range 40–60%.**
+- **Update 4 Dec 2026:** revised back to **40%** after the research pack showed the FTC granted early termination to the 2025 TPG/Corpay/AvidXchange deal in 21 days. See `BILL_Update_2026-12-04.md`.
+- **P(second request): 42% (v3) → 50% (base), range 40–60%** (superseded).
   - Up: the documentary evidence of competition is strong and the narrow-market concentration is high.
   - Down: the broad-market defence is credible, and the agencies saw the TPG/Corpay/AvidXchange structure in 2025 without a challenge (the US outcome of that review is not public).
 - **P(break | second request): 25% (unchanged).** Driven by the contract terms, not the market shares.
