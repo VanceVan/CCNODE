@@ -45,7 +45,7 @@ p_time=D*df(T_SR)                                      # time only: close moves 
 p_brk=((1-0.08)*D+0.08*B)*df(T_SR)                     # + market prices 8% break
 p_prem=((1-0.08)*D+0.08*B)*df(T_SR,RF+0.03)            # + arbs demand rf+3% on a second-request deal
 print(f"\nSR repricing: time only ${p_time:.2f} | +8% break ${p_brk:.2f} | +risk premium ${p_prem:.2f}")
-for lab,px in (("event study -2.8%",E*(1-0.028)),("SMTI -5.4%",E*(1-0.054)),("model 8%+prem",p_prem),
+for lab,px in (("study target avg -2.6%",E*(1-0.0257)),("study near-certain -5.3%",E*(1-0.0533)),("SMTI -5.4%",E*(1-0.054)),("model 8%+prem",p_prem),
                ("model 12%+prem",((1-0.12)*D+0.12*B)*df(T_SR,RF+0.03)),("model 20%+prem",((1-0.20)*D+0.20*B)*df(T_SR,RF+0.03))):
     g=E-px+carry; print(f"  {lab:18s} ${px:6.2f} spread {D/px-1:5.1%} gain {g:+.2f} ({g/E:+.1%}; Reg T {g/(E/2):+.1%})")
 px_clean=D*df(0.40)+P['ob']*(OB-D)*df(T_OB); dn=E-px_clean+carry

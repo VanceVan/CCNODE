@@ -13,7 +13,8 @@ def post_sr_price_model(pb, h=RF+0.03, t=0.85):   # market's own repricing: brea
 
 # Calibration of the post-SR price, three independent ways
 cal=[
- ("Event study: -2.8% target abnormal return (working paper)", E*(1-0.028)),
+ ("Fidrmuc et al. 2018, Table 2: target CAR(-10,+1) -2.57% (n=61)", E*(1-0.0257)),
+ ("Fidrmuc et al. 2018: target, high expected completion -5.33% (n=21)", E*(1-0.0533)),
  ("SMTI precedent: spread $0.13 -> $1.98 on a ~$34.4 deal (-5.4%)", E*(1-0.054)),
  ("Model: market prices 8% break, rf+3% hurdle", post_sr_price_model(0.08)),
  ("Model: market prices 12% break, rf+3% hurdle", post_sr_price_model(0.12)),
