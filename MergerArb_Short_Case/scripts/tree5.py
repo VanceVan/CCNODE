@@ -1,7 +1,7 @@
 # BILL outcome tree v5: every input derived from deal mechanics and precedent (BILL_Deal_Mechanics.md).
 # The ML model (termination 6%, second request 19.6%, close 20 May 2027) is a cross-check only, not an input.
 import datetime as dt
-E=62.03; D=63.25; RF=0.0421; REB=0.0363; B=52.50; TODAY=dt.date(2026,12,4); SIGN=dt.date(2026,11,19)
+E=62.06; D=63.25; RF=0.0421; REB=0.0363; B=52.50; TODAY=dt.date(2026,12,4); SIGN=dt.date(2026,11,19)
 yr=lambda d:(d-TODAY).days/365
 
 # ---- 1. HSR calendar (16 CFR 803.10; §5.5(b) filing within 20 business days) ----
