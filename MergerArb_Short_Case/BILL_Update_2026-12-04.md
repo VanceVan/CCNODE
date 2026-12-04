@@ -49,3 +49,45 @@ Inputs: `data/BILL_case_research_pack_2026-12-03.md` (compiled 3 Dec 2026), merg
 3. **HSR filing:** due ≈18 Dec 2026. The waiting period then ends ≈mid/late Jan 2027.
 4. **Market shares:** no IDC/Gartner data accessible. The HHI work stays on estimates.
 5. **Corpay's AP volume:** check the Aug 2026 investor presentation (manual download).
+
+## ML model reconciliation (added 4 Dec 2026)
+
+The user's ML model was run with TPG/Corpay classed as a strategic take-private buyer:
+- P(termination) **1.9%**;
+- P(HSR second request) **19.6%**;
+- expected close **20 May 2027** (182 days from signing; AvidXchange took 162).
+
+Code: `scripts/ml_blend.py`.
+
+### Three-way view
+
+| | Market (at $62.03) | ML model | Blend (ML + deal-specific overlays) | Bottom-up (tree4) |
+|---|---|---|---|---|
+| P(second request) | ≈0% priced | 19.6% | 28% | 40% |
+| P(break \| second request) | — | ≈5–10% (1.9% ÷ 19.6% is the ceiling) | 20% | 22% |
+| P(break) | ≈0–3% | 1.9% | 9.2% | 12.5% |
+| Fair value | $62.03 | $61.5–61.9 | $60.81 | $60.38 |
+| Short EV, hold to resolution | — | +0.2% to +0.5% | +1.7% | +2.4% |
+| **Short EV, 10-week HSR event trade** | — | **+1.2%** | +1.7% | +2.5% |
+
+### Readings
+1. **On timing, the ML model and the market agree.** $62.03 is almost exactly $63.25 discounted at T-bills to the model's 20 May close. The market carries no risk premium and effectively prices no second-request delay.
+2. **Holding to resolution, the ML model leaves little edge** (fair value $61.5–61.9 vs $62.03). The hold-to-close thesis depends on the deal-specific overlays the model cannot see:
+   - no regulatory reverse termination fee;
+   - no obligation on Corpay or TPG to remedy;
+   - a hard outside date;
+   - Corpay's control-person licensing risk (DFPI/WU precedent);
+   - the Corpay CEO's "three of the largest" statements.
+3. **The 10-week HSR event trade is positive under the ML model itself.**
+   - Clean HSR: the short loses only about $0.09/share, because the rebate offsets most of the drift to deal value.
+   - Second request: the cover is around $58.40, a gain of about $4.06/share.
+   - Break-even P(second request) is about 2%; the ML model says 19.6%.
+   - Even if a second request only takes the stock to $60.50 (the market shrugs, as it did with LNTH), EV stays positive.
+4. **Questions to settle on the model:**
+   - Is 1.9% unconditional?
+   - Is 20 May the mean (including second-request paths) or the clean-path median?
+   - Does the model have features for minority strategic co-investors holding call options on a competitor, and for state money-transmitter approvals?
+   - Are any spread or price inputs used (leakage)?
+
+### Implication for the recommendation
+**Lead with the HSR event trade** (short now, cover on the HSR outcome in mid/late Jan 2027). It is positive-EV on every set of inputs, including the ML model and the market's own timing. Hold-to-resolution is a second, conviction-dependent leg that rests on the bottom-up break analysis.
