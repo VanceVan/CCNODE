@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>BILL Short Case</title>
+<style>
+@page { size: Letter; margin: 0.5in 0.55in 0.5in 0.55in; }
+* { box-sizing: border-box; }
+body { font-family: Inter, "DejaVu Sans", sans-serif; font-size: 9.0pt; line-height: 1.34; color: #1a1d21; margin: 0; }
+h1 { font-size: 15pt; margin: 0 0 1pt; letter-spacing: -0.2pt; }
+.sub { color: #5b6470; font-size: 8pt; margin-bottom: 6pt; border-bottom: 1.5pt solid #1f3a5f; padding-bottom: 4pt; }
+h2 { font-size: 10.2pt; color: #1f3a5f; margin: 7pt 0 3pt; padding-bottom: 1.5pt; border-bottom: 0.6pt solid #c9d1dc; }
+h3 { font-size: 8.6pt; margin: 5pt 0 2pt; color: #1a1d21; }
+p { margin: 0 0 3.5pt; }
+ul, ol { margin: 0 0 3.5pt; padding-left: 13pt; }
+li { margin: 0 0 1.2pt; }
+table { width: 100%; border-collapse: collapse; margin: 2pt 0 4.5pt; font-size: 8.2pt; }
+th { background: #1f3a5f; color: #fff; text-align: left; font-weight: 600; padding: 2.2pt 4pt; }
+td { padding: 1.9pt 4pt; border-bottom: 0.5pt solid #dde2e8; vertical-align: top; }
+tr.hl td { background: #eef3f9; font-weight: 600; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.box { border: 0.8pt solid #1f3a5f; background: #f6f8fb; padding: 5pt 7pt; margin: 3pt 0 5pt; }
+.box p:last-child { margin-bottom: 0; }
+.cols { display: flex; gap: 10pt; }
+.cols > div { flex: 1; min-width: 0; }
+.pb { break-before: page; }
+.src { font-size: 6.8pt; color: #5b6470; margin-top: 4pt; }
+b.up { color: #1d6b3a; } b.dn { color: #a3271f; }
+.tag { font-size: 7pt; color: #5b6470; }
+</style></head><body>
+
+<h1>BILL Holdings: short against completion of the TPG + Corpay take-private</h1>
+<div class="sub">Reverse merger-arbitrage case &middot; Price $62.06 (close, 4 Dec 2026) &middot; Deal $63.25 cash &middot; ≈$6.0bn equity &middot; Signed 19 Nov 2026</div>
+
+<h2>Executive overview</h2>
+<div class="box">
+<p><b>Recommendation: short BILL at $62.06 into the HSR decision (waiting period ends 19 Jan 2027), about 4% of NAV, and hold half to resolution if a second request is issued.</b> The market prices this deal as near-certain: the 1.9% gross spread (≈3.7% annualised) is <i>below</i> T-bills, which implies 0–2% break risk. Built from the contract, the regulatory clocks and precedent deals, my break risk is <b>10.3%</b> (range 5.8–15.6%). My HSR second-request model, used only as a cross-check, gives <b>6%</b>.</p>
+</div>
+<table>
+<tr><th></th><th class="n">Market</th><th class="n">My view (mechanics)</th><th class="n">ML model (cross-check)</th></tr>
+<tr><td>P(break)</td><td class="n">0–2%</td><td class="n"><b>10.3%</b> (5.8–15.6%)</td><td class="n">6%</td></tr>
+<tr><td>P(HSR second request)</td><td class="n">not priced</td><td class="n">30% (20–40%)</td><td class="n">19.6%</td></tr>
+<tr><td>Clean-path close</td><td class="n">late Q2 2027</td><td class="n">May–Jun 2027</td><td class="n">20 May 2027</td></tr>
+<tr><td>Fair value / EDGE (market P(close) − mine)</td><td class="n">$62.06</td><td class="n">$60.69 / <b>+8 to +10 pts</b></td><td class="n">≈$61.30</td></tr>
+</table>
+<p><b>Why the market is wrong.</b> It is pricing a sponsor take-private with a licensing tail. In fact the sponsor (TPG) already controls BILL's closest fintech competitor, AvidXchange, and its co-investor (Corpay) sells AP software and holds options to own both. The contract leaves BILL exposed: <b>no regulatory reverse termination fee</b>, remedy carve-outs for the buyers and their portfolio companies, and a <b>hard 19 Nov 2027 outside date</b> that a typical second-request investigation (9–12 months) runs into.</p>
+<p><b>Why the trade works.</b> In a cash deal the 3.63% rebate on short proceeds offsets the spread, so the short costs ≈$0 if the HSR review is clean and gains $3.60–4.82/sh (6–8%) if a second request lands. Expected value is <b>+$1.21/sh (+1.95%) in seven weeks</b> at my probabilities and +$0.80/sh at the ML's. The break-even second-request probability is ≈0%.</p>
+
+<h2>1. Screening: how BILL was chosen</h2>
+<p><b>60 announced US deals screened; one kept.</b> I looked for the largest gap between market-implied and defensible break risk, with a near-term catalyst to test it. Wide-spread "risky" deals were rejected because their risk is already priced.</p>
+<div class="cols"><div>
+<ol>
+<li><b>Universe:</b> 60 deals; 53 live after removing closed, terminated or untraded names (e.g. IMXI/WU terminated 10 Nov).</li>
+<li><b>Implied probability</b> with carry matched to structure: T-bills (4.21%) for cash deals, borrow only (≈0.5%) for hedged stock deals.</li>
+<li><b>Reject, already priced:</b> CART/DASH 14%, NSC/UNP 16%, UNF/CTAS 55%, BHF 61%.</li>
+<li><b>Reject, a short can't win:</b> trading above offer (SGRY, PAG), live rival bid (LCII), open go-shop (PERI), ticking fee (ARX), no premium (HUN/OLN).</li>
+<li><b>14-name shortlist:</b> overlap, long-dated or recent deals whose spread rests on guidance, not evidence.</li>
+</ol>
+</div><div>
+<table>
+<tr><th>Deal</th><th class="n">Spread</th><th class="n">EDGE</th><th>Verdict</th></tr>
+<tr class="hl"><td>BILL / TPG + Corpay</td><td class="n">1.9%</td><td class="n">+8–10</td><td>Second request not priced; catalyst 19 Jan; ≈$0 cost if wrong</td></tr>
+<tr><td>BRZE / Salesforce</td><td class="n">1.9%</td><td class="n">+10</td><td>Generic overlap; CRM has cleared similar deals. Watch (HSR ≈14 Dec)</td></tr>
+<tr><td>LNTH / Curium</td><td class="n">0.7%+CVR</td><td class="n">+8–20</td><td>EDGE rests on marking an untradeable CVR</td></tr>
+<tr><td>ZS / CRWD (hedged)</td><td class="n">2.3%</td><td class="n">+9</td><td>Consensus pick; −2.9% if it closes; catalysts mid-2027</td></tr>
+<tr><td>SMTI, PEN</td><td class="n">5–16%</td><td class="n">≈0</td><td>Second requests already issued and priced</td></tr>
+</table>
+</div></div>
+<p><b>BILL wins on structure, not headline EDGE:</b> cash-deal carry makes being wrong nearly free, one public datapoint arrives in seven weeks, and the risk is specific and documented in the contract and the overlap.</p>
+
+<h2 class="pb">2. Deal terms and regulatory weak points</h2>
+<p><b>The agreement protects BILL against a financing failure but not against regulators: if antitrust or licensing blocks the deal, the buyers walk for free.</b> Read from the filed agreement (EX-2.1, 20 Nov 2026).</p>
+<table>
+<tr><th style="width:22%">Term</th><th>Detail</th></tr>
+<tr><td>Buyers</td><td>TPG (majority); Corpay ≈one-third ($1.1bn) with a call on 100% in 2030</td></tr>
+<tr><td>Deal protection</td><td>Starboard and Lacerte voting agreements; no-solicitation, no go-shop; company fee $180.51m (≈$1.90/sh)</td></tr>
+<tr><td>Parent fee</td><td>$421.18m (≈$4.4/sh), payable <i>only</i> for Parent breach or financing failure (§7.3(b))</td></tr>
+<tr><td>Conditions</td><td>HSR; foreign approvals (Schedule 6.1(b)); every state money-transmitter licence consent (§6.1(c))</td></tr>
+<tr><td>Outside date</td><td>19 Nov 2027, no regulatory extension (§7.1(b)(i))</td></tr>
+</table>
+<ol>
+<li><b>No regulatory reverse termination fee.</b> An injunction, or reaching the outside date with antitrust or licences outstanding, costs the buyers nothing. Strategic deals with real overlap usually carry 3–8% of equity value.</li>
+<li><b>Remedy carve-outs aimed at the likely theory of harm.</b> §5.5(a)(ii) excludes remedies on anyone other than Parent and its subsidiaries (covering Corpay and AvidXchange) and any remedy material to the combined group. The obvious fixes (Corpay drops its call or board rights; separation from AvidXchange) are not required. §5.5(c) lets Corpay refuse licence conditions on itself.</li>
+<li><b>Hard outside date.</b> HSR filing is due 18 Dec 2026; the waiting period ends 19 Jan 2027. Investigations concluded in 2025 averaged 12.3 months from announcement (9.2 months in H1 2026), so 25 Aug–27 Nov 2027. Litigation adds 5–7 months: <b>an FTC complaint is effectively a break.</b></li>
+<li><b>Licences with no fallback.</b> Lending consents can use "Alternative Arrangements" after 180 days; money-transmitter consents cannot. Corpay is a control person in every state; its CEO has a personal FTC Act liability judgment (affirmed Jan 2026). CA DFPI conditions killed WU/Intermex on 10 Nov 2026, with no fee.</li>
+</ol>
+<p><b>Against:</b> no financing condition; Corpay already cleared as a control person for AvidXchange in 2025; that deal got HSR early termination in 21 days.</p>
+
+<h2>3. Market overlap and antitrust</h2>
+<p><b>The question is market definition.</b> Defined as fintech AP-automation platforms, the deal is presumptively harmful under the 2023 Merger Guidelines; including bank payables, it is unconcentrated. The parties' own documents favour the narrow market.</p>
+<div class="cols"><div>
+<h3>Ownership after closing</h3>
+<table>
+<tr><th>Asset</th><th class="n">TPG</th><th class="n">Corpay</th><th>Corpay path to 100%</th></tr>
+<tr><td>BILL</td><td class="n">majority</td><td class="n">≈33%</td><td>Call, 2030</td></tr>
+<tr><td>AvidXchange</td><td class="n">≈56%</td><td class="n">≈35%</td><td>Call ≈Jul 2028</td></tr>
+<tr><td>Corpay AP / Paymerang</td><td class="n">—</td><td class="n">100%</td><td>Owned</td></tr>
+</table>
+<h3>Documents: they treat each other as competitors</h3>
+<ul>
+<li>AvidXchange 10-Ks FY21–23 named BILL; dropped in FY24, filed 10 weeks before its own TPG/Corpay deal.</li>
+<li>Corpay FY24 10-K named "AvidXchange, Bill.com"; both dropped in FY25.</li>
+<li>Corpay's 2026 site runs "Corpay vs. Bill.com" pages; clean-team agreement with BILL, Feb 2026.</li>
+<li>The new HSR form makes TPG describe the AvidXchange–BILL overlap and attach board strategy documents.</li>
+</ul>
+</div><div>
+<h3>Concentration (payment-volume shares; competitors estimated)</h3>
+<table>
+<tr><th>Market definition</th><th class="n">Share</th><th class="n">ΔHHI</th><th>2023 Guidelines</th></tr>
+<tr><td>Fintech AP: BILL + AvidXchange</td><td class="n">56%</td><td class="n">+1,092</td><td>Presumed harmful</td></tr>
+<tr><td>+ Corpay AP (end state)</td><td class="n">62%</td><td class="n">+1,796</td><td>Presumed harmful</td></tr>
+<tr><td>Low-overlap sensitivity</td><td class="n">49%</td><td class="n">+766</td><td>Presumed harmful</td></tr>
+<tr><td>Lower mid-market ($5–100m rev.)</td><td class="n">45–50%</td><td class="n">+900–1,350</td><td>Presumed harmful</td></tr>
+<tr><td>Small business (&lt;$5m)</td><td class="n">42%</td><td class="n">+162</td><td>Borderline</td></tr>
+<tr><td>Broad: incl. banks, ACH, card</td><td class="n">19–22%</td><td class="n">+131–215</td><td>Unconcentrated</td></tr>
+</table>
+<p><b>Theories of harm:</b> (1) horizontal effects via partial ownership and roll-up; (2) supplier-network leverage (card interchange, fast-pay fees); (3) information exchange and Clayton §8 interlocks (Beretta/Ruger consent, Nov 2026); (4) removal of BILL as an up-market entrant.</p>
+<p><b>Defences:</b> checks and bank ACH dominate; fast entry (Ramp, Melio, Tipalti); average volume per customer ≈$1.7m (BILL) vs ≈$9.9m (AvidXchange).</p>
+</div></div>
+
+<h2 class="pb">4. Break probability and valuation</h2>
+<p><b>Every input comes from a contract clause, a regulatory clock or a precedent; together they give 10.3% break risk and a fair value of $60.69, $1.37 below the market.</b> The ML model (termination 6%, second request 19.6%, close 20 May) is a cross-check only.</p>
+<table>
+<tr><th style="width:20%">Input</th><th style="width:15%">Value</th><th>Mechanic and evidence</th></tr>
+<tr><td>P(second request)</td><td>30% (20–40%)</td><td>Rates: 2.1% of all filings (FY25), 3.0% (FY24), 47% for deals &gt;$10bn. <b class="up">Up:</b> overlap sits inside TPG's own filing; bad documents. <b class="dn">Down:</b> 2025 AvidXchange early termination (a different overlap); early termination reinstated (29% grant rate). ML: 19.6%.</td></tr>
+<tr><td>P(break | second request)</td><td>22% (15–30%)</td><td>FY25: 41 second requests vs 16 significant investigations (≈half end with no action); 2025 outcomes tilted to consents. Raised for no regulatory fee, carve-outs and the hard outside date. ML implies ≈10%.</td></tr>
+<tr><td>Clean-path close</td><td>Apr 22% · May–Jun 40% · Jul–Sep 31%</td><td>AvidXchange 162 days; Nuvei ≈7.5 months; MoneyGram US states ≈7–8 months; EVO 235 days; Corpay guides "late Q2". ML: 20 May.</td></tr>
+<tr><td>Licence failure</td><td>4% of clean path</td><td>No money-transmitter fallback; §5.5(c); WU/Intermex is the one licence failure among precedents.</td></tr>
+<tr><td>Bump / topping bid</td><td>3% at $65.50 · 1% at $70</td><td>≈9% of friendly cash deals topped; cut for lock-ups, no go-shop, $1.90 fee; May-27 $65 calls 0.05/0.50.</td></tr>
+<tr><td>Financing/MAE · vote</td><td>1.0% · 0.5%</td><td>Walking costs Parent ≈$4.4/sh; holders locked up; 31% premium to 60-day VWAP.</td></tr>
+</table>
+<div class="cols"><div>
+<h3>Outcome tree (short P&amp;L includes rebate)</h3>
+<table>
+<tr><th>Outcome</th><th class="n">Prob.</th><th class="n">Price</th><th class="n">P&amp;L/sh</th></tr>
+<tr><td>Clean HSR, closes by Apr</td><td class="n">16.6%</td><td class="n">$63.25</td><td class="n">−0.29 to −0.47</td></tr>
+<tr><td>Clean HSR, closes May–Jun</td><td class="n">26.5%</td><td class="n">$63.25</td><td class="n">−0.02</td></tr>
+<tr><td>Clean HSR, licences Jul–Sep</td><td class="n">20.5%</td><td class="n">$63.25</td><td class="n">+0.43</td></tr>
+<tr><td>Second request, cleared/consent</td><td class="n">22.2%</td><td class="n">$63.25</td><td class="n">+0.72 to +0.88</td></tr>
+<tr><td>Bump / topping bid</td><td class="n">4.0%</td><td class="n">$65.50/$70</td><td class="n">−2.88 / −7.38</td></tr>
+<tr class="hl"><td>Break: second request → walk</td><td class="n">6.2%</td><td class="n">$52.50</td><td class="n">+11.47</td></tr>
+<tr class="hl"><td>Break: licence failure</td><td class="n">2.6%</td><td class="n">$52.50</td><td class="n">+10.91</td></tr>
+<tr class="hl"><td>Break: financing, MAE, vote</td><td class="n">1.5%</td><td class="n">$52.50</td><td class="n">+10.0 to +10.7</td></tr>
+</table>
+</div><div>
+<h3>Break valuation, with and without activists</h3>
+<table>
+<tr><th>Case</th><th class="n">Price</th><th>Basis</th></tr>
+<tr><td>Undisturbed</td><td class="n">$54.48</td><td>13 Nov close; the 16 Nov +5.8% jump came before the FT report</td></tr>
+<tr><td>No activist, weak tape</td><td class="n">$50–52.50</td><td>Sponsor floor gone; regulatory break confirms up-market limits</td></tr>
+<tr class="hl"><td>Base</td><td class="n">$52.50</td><td>Used in the tree</td></tr>
+<tr><td>Activist-supported</td><td class="n">≈$57</td><td>Starboard pushes for re-sale or buybacks; Corpay interest revealed</td></tr>
+</table>
+<h3>Valuation against the market</h3>
+<table>
+<tr><th>View</th><th class="n">P(break)</th><th class="n">Fair value</th><th class="n">Hold EV</th></tr>
+<tr><td>Market</td><td class="n">0–2%</td><td class="n">$62.06</td><td class="n">—</td></tr>
+<tr><td>ML model</td><td class="n">6%</td><td class="n">≈$61.30</td><td class="n">≈+1.0%</td></tr>
+<tr><td>Mechanics low / high</td><td class="n">5.8% / 15.6%</td><td class="n">$61.24 / $60.07</td><td class="n">+1.0% / +3.0%</td></tr>
+<tr class="hl"><td>Mechanics base</td><td class="n">10.3%</td><td class="n">$60.69</td><td class="n">+1.94%</td></tr>
+</table>
+</div></div>
+<p><b>Reconciling with the ML model.</b> We agree on timing (20 May sits in my central bucket), so the disagreement with the market is break risk, not time. To reproduce the ML's 6% my tree needs P(break | second request) of ≈10% rather than 22%, which is what a model without features for the missing regulatory fee, the hard outside date and TPG's sibling stake in AvidXchange would produce. Both independent estimates sit well above the market's 0–2%.</p>
+
+<h2 class="pb">5. Trade: upside, downside, rate mechanics and risks</h2>
+<div class="cols"><div>
+<h3>Lead leg: HSR event trade (short now, cover ≈21 Jan)</h3>
+<table>
+<tr><th>HSR outcome</th><th class="n">Cover</th><th class="n">P&amp;L/sh</th></tr>
+<tr><td>Clean: early termination or expiry</td><td class="n">$62.34</td><td class="n">≈0.00</td></tr>
+<tr><td>Second request, market prices 8% break</td><td class="n">$58.75</td><td class="n">+3.60</td></tr>
+<tr><td>Second request, 12% break</td><td class="n">$58.35</td><td class="n">+4.01</td></tr>
+<tr><td>Second request, 20% break</td><td class="n">$57.54</td><td class="n">+4.82</td></tr>
+<tr class="hl"><td>EV at 30% / ML 19.6% second request</td><td class="n" colspan="2">+$1.21 (+1.95%) / +$0.80 (+1.3%)</td></tr>
+</table>
+<p class="tag">Clean cover is conservative: T-bill discounting to a 30 Apr close plus the bump option. Post-second-request spreads of 7.7–9.9% sit between live comparables SMTI (≈5.2%) and PEN (≈16%). A pull-and-refile moves the decision to ≈22 Feb: hold.</p>
+</div><div>
+<h3>Rate mechanics</h3>
+<ul>
+<li><b>Short proceeds:</b> $62.06 held as collateral earns a 3.63% rebate (benchmark less 0.25% borrow fee): $0.30/sh to 21 Jan, ≈$1.15/sh to a June close. This is what makes a clean outcome ≈free.</li>
+<li><b>Margin:</b> Reg T needs ≈$31/sh of equity, held in T-bills at 4.21%. It earns the risk-free rate either way and is not part of the edge.</li>
+<li><b>Return on capital:</b> +3.9% in seven weeks (≈30% annualised); portfolio margin (≈15–20%) raises it without raising risk per share.</li>
+<li><b>Rates:</b> 100 bp lower costs ≈$0.30/sh held to June and ≈$0.20/sh on the event cover; higher rates help. BILL pays no dividend.</li>
+<li><b>Sizing:</b> ≈4% of NAV, so a $70 topping bid costs ≤50 bp of NAV.</li>
+</ul>
+</div></div>
+<table>
+<tr><th style="width:30%">Upside (short gains)</th><th class="n" style="width:18%">Size/sh</th><th style="width:34%">Downside (short loses)</th><th class="n">Size/sh</th></tr>
+<tr><td>Delay: second request or pull-and-refile</td><td class="n">+3.60 to +4.82</td><td>Faster completion: early termination, April close</td><td class="n">−0.29 to −0.47 held; ≈0 event</td></tr>
+<tr><td>Licence stragglers past Q2</td><td class="n">+0.55 per quarter</td><td>Overbid: TPG bump to clear the vote</td><td class="n">−2.88</td></tr>
+<tr><td>Break, activist-supported (≈$57)</td><td class="n">+5 to +6</td><td>Overbid: topping bid at ≈$70</td><td class="n">−7.38</td></tr>
+<tr><td>Break, no activist ($50–52.50)</td><td class="n">+10 to +12</td><td>Borrow recall or fee spike (convertible hedgers compete)</td><td class="n">forced cover</td></tr>
+</table>
+<div class="cols"><div>
+<h3>Overall risks</h3>
+<ul>
+<li><b>The 2025 precedent repeats:</b> agencies grant early termination as for AvidXchange. Cost ≈$0; cover, do not hold.</li>
+<li><b>Corpay pre-empts</b> with a governance fix (no board seat, drops the 2030 call) before a second request.</li>
+<li><b>Macro:</b> risk-off widens spreads (helps); a strong tape lifts the break price (smaller payoff); rate cuts trim carry.</li>
+<li><b>Data gaps:</b> no Gartner/IDC shares; Corpay AP volume undisclosed; disclosure schedules omitted; borrow to confirm with the prime broker.</li>
+</ul>
+</div><div>
+<h3>Tripwires</h3>
+<table>
+<tr><th>Event</th><th>When</th><th>Action</th></tr>
+<tr><td>BRZE HSR outcome</td><td>≈14 Dec</td><td>Recalibrate climate</td></tr>
+<tr><td>BILL HSR filed; FTC or DOJ</td><td>by 18 Dec</td><td>FTC (Corpay litigant since 2019): add</td></tr>
+<tr><td>Merger proxy: bidders, licences, governance</td><td>Dec–Jan</td><td>Update bump, remedy</td></tr>
+<tr><td>Early termination</td><td>before 19 Jan</td><td>Cover in full</td></tr>
+<tr><td>Second request</td><td>≈19 Jan</td><td>Cover half; hold half</td></tr>
+<tr><td>Rival bid; $65 calls bid</td><td>any</td><td>Cover</td></tr>
+</table>
+</div></div>
+<div class="src">Sources: BILL 8-K and EX-2.1 (20 Nov 2026); Corpay 10-K FY2024–25, 10-Q Q3 2026; AvidXchange 10-K FY2021–24; FTC/DOJ HSR Annual Reports FY2024–25; Dechert DAMITT 2025 annual review; MLex on 2025 settlements; EVO 8-K (Mar 2023); S&amp;P (Bottomline close); PYMNTS (Billtrust close). Probabilities and P&amp;L: outcome tree at $62.06, T-bill 4.21%, rebate 3.63%. ML model shown as a cross-check only.</div>
+</body></html>
