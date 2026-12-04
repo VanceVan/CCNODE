@@ -31,7 +31,7 @@ b.up { color: #1d6b3a; } b.dn { color: #a3271f; }
 
 <h2>Executive overview</h2>
 <div class="box">
-<p><b>Recommendation: short BILL at $62.06 into the HSR decision (waiting period ends 19 Jan 2027), about 4% of NAV, and hold half to resolution if a second request is issued.</b> The market prices this deal as near-certain: the 1.9% gross spread (≈3.7% annualised) is <i>below</i> T-bills, which implies 0–2% break risk. Built from the contract, the regulatory clocks and precedent deals, my break risk is <b>10.3%</b> (range 5.8–15.6%). My HSR second-request model, used only as a cross-check, gives <b>6%</b>.</p>
+<p><b>Recommendation: short BILL at $62.06 into the HSR decision (waiting period ends 19 Jan 2027), about 4% of NAV, and take most of the profit when a second request is announced.</b> The market prices this deal as near-certain: the 1.9% gross spread (≈3.7% annualised) is <i>below</i> T-bills, which implies 0–2% break risk. Built from the contract, the regulatory clocks and precedent deals, my break risk is <b>10.3%</b> (range 5.8–15.6%). My HSR second-request model, used only as a cross-check, gives <b>6%</b>.</p>
 </div>
 <table>
 <tr><th></th><th class="n">Market</th><th class="n">My view (mechanics)</th><th class="n">ML model (cross-check)</th></tr>
@@ -41,7 +41,8 @@ b.up { color: #1d6b3a; } b.dn { color: #a3271f; }
 <tr><td>Fair value / EDGE (market P(close) − mine)</td><td class="n">$62.06</td><td class="n">$60.69 / <b>+8 to +10 pts</b></td><td class="n">≈$61.30</td></tr>
 </table>
 <p><b>Why the market is wrong.</b> It is pricing a sponsor take-private with a licensing tail. In fact the sponsor (TPG) already controls BILL's closest fintech competitor, AvidXchange, and its co-investor (Corpay) sells AP software and holds options to own both. The contract leaves BILL exposed: <b>no regulatory reverse termination fee</b>, remedy carve-outs for the buyers and their portfolio companies, and a <b>hard 19 Nov 2027 outside date</b> that a typical second-request investigation (9–12 months) runs into.</p>
-<p><b>Why the trade works.</b> In a cash deal the 3.63% rebate on short proceeds offsets the spread, so the short costs ≈$0 if the HSR review is clean and gains $3.60–4.82/sh (6–8%) if a second request lands. Expected value is <b>+$1.21/sh (+1.95%) in seven weeks</b> at my probabilities and +$0.80/sh at the ML's. The break-even second-request probability is ≈0%.</p>
+<p><b>Why the trade works.</b> In a cash deal the 3.63% rebate on short proceeds offsets the spread, so the short costs ≈$0 if the HSR review is clean. Expected value is <b>+$1.21/sh (+1.95%) in seven weeks</b> at my probabilities and +$0.80/sh at the ML's; the break-even second-request probability is ≈0%.</p>
+<div class="box"><p><b>The second request is where the value is created, before anything breaks.</b> On announcement the market reprices break risk and time: precedent puts BILL at <b>$58.70–60.30</b> (spread 5–8%), so the short gains <b>+$2.0 to +$3.6/sh (+3–6% of notional, +6.5–12% on Reg T capital) in about seven weeks</b>. Holding on to resolution adds little: from a 7.7% spread the remaining hold is <i>negative</i> at my 22% conditional break risk. <b>Rule: cover after the second request unless the spread stays below ≈6.6%.</b></p></div>
 
 <h2>1. Screening: how BILL was chosen</h2>
 <p><b>60 announced US deals screened; one kept.</b> I looked for the largest gap between market-implied and defensible break risk, with a near-term catalyst to test it. Wide-spread "risky" deals were rejected because their risk is already priced.</p>
@@ -160,27 +161,24 @@ b.up { color: #1d6b3a; } b.dn { color: #a3271f; }
 <p><b>Reconciling with the ML model.</b> We agree on timing (20 May sits in my central bucket), so the disagreement with the market is break risk, not time. To reproduce the ML's 6% my tree needs P(break | second request) of ≈10% rather than 22%, which is what a model without features for the missing regulatory fee, the hard outside date and TPG's sibling stake in AvidXchange would produce. Both independent estimates sit well above the market's 0–2%.</p>
 
 <h2 class="pb">5. Trade: upside, downside, rate mechanics and risks</h2>
-<div class="cols"><div>
-<h3>Lead leg: HSR event trade (short now, cover ≈21 Jan)</h3>
+<div class="cols"><div><h3>Return after a second request (announced ≈19–21 Jan)</h3>
 <table>
-<tr><th>HSR outcome</th><th class="n">Cover</th><th class="n">P&amp;L/sh</th></tr>
-<tr><td>Clean: early termination or expiry</td><td class="n">$62.34</td><td class="n">≈0.00</td></tr>
-<tr><td>Second request, market prices 8% break</td><td class="n">$58.75</td><td class="n">+3.60</td></tr>
-<tr><td>Second request, 12% break</td><td class="n">$58.35</td><td class="n">+4.01</td></tr>
-<tr><td>Second request, 20% break</td><td class="n">$57.54</td><td class="n">+4.82</td></tr>
-<tr class="hl"><td>EV at 30% / ML 19.6% second request</td><td class="n" colspan="2">+$1.21 (+1.95%) / +$0.80 (+1.3%)</td></tr>
+<tr><th>Repricing evidence</th><th class="n">Price</th><th class="n">Spread</th><th class="n">Gain/sh</th><th class="n">Reg T</th></tr>
+<tr><td>Event study: −2.8% on SR</td><td class="n">$60.32</td><td class="n">4.9%</td><td class="n">+2.03</td><td class="n">+6.5%</td></tr>
+<tr class="hl"><td>SMTI, Oct 2026 (−5.4%)</td><td class="n">$58.71</td><td class="n">7.7%</td><td class="n">+3.64</td><td class="n">+11.7%</td></tr>
+<tr><td>Model: 12% break, rf+3%</td><td class="n">$58.40</td><td class="n">8.3%</td><td class="n">+3.95</td><td class="n">+12.7%</td></tr>
+<tr><td>Model: 20% break (PEN-like)</td><td class="n">$57.59</td><td class="n">9.8%</td><td class="n">+4.76</td><td class="n">+15.4%</td></tr>
+<tr><td>Clean HSR (no SR)</td><td class="n">$62.34</td><td class="n">1.5%</td><td class="n">≈0.00</td><td class="n">≈0%</td></tr>
 </table>
-<p class="tag">Clean cover is conservative: T-bill discounting to a 30 Apr close plus the bump option. Post-second-request spreads of 7.7–9.9% sit between live comparables SMTI (≈5.2%) and PEN (≈16%). A pull-and-refile moves the decision to ≈22 Feb: hold.</p>
-</div><div>
-<h3>Rate mechanics</h3>
-<ul>
-<li><b>Short proceeds:</b> $62.06 held as collateral earns a 3.63% rebate (benchmark less 0.25% borrow fee): $0.30/sh to 21 Jan, ≈$1.15/sh to a June close. This is what makes a clean outcome ≈free.</li>
-<li><b>Margin:</b> Reg T needs ≈$31/sh of equity, held in T-bills at 4.21%. It earns the risk-free rate either way and is not part of the edge.</li>
-<li><b>Return on capital:</b> +3.9% in seven weeks (≈30% annualised); portfolio margin (≈15–20%) raises it without raising risk per share.</li>
-<li><b>Rates:</b> 100 bp lower costs ≈$0.30/sh held to June and ≈$0.20/sh on the event cover; higher rates help. BILL pays no dividend.</li>
-<li><b>Sizing:</b> ≈4% of NAV, so a $70 topping bid costs ≤50 bp of NAV.</li>
-</ul>
-</div></div>
+<p class="tag">Gains include $0.29 of rebate; Reg T capital ≈$31/sh. Unconditional EV = P(SR) × gain: 30% × $3.64 ≈ $1.09 (ML 19.6%: $0.71).</p></div><div><h3>After the repricing: hold or cover? (hold EV/sh)</h3>
+<table>
+<tr><th>Post-SR price</th><th class="n">P(brk|SR) 15%</th><th class="n">22%</th><th class="n">30%</th></tr>
+<tr><td>$60.32 (4.9%)</td><td class="n">+0.28</td><td class="n">+1.04</td><td class="n">+1.90</td></tr>
+<tr><td>$58.71 (7.7%)</td><td class="n">−1.37</td><td class="n">−0.62</td><td class="n">+0.24</td></tr>
+<tr><td>$57.59 (9.8%)</td><td class="n">−2.52</td><td class="n">−1.77</td><td class="n">−0.91</td></tr>
+<tr class="hl"><td>Break-even</td><td class="n">$60.05 (5.3%)</td><td class="n">$59.31 (6.6%)</td><td class="n">$58.48 (8.2%)</td></tr>
+</table>
+<p class="tag">Holding from today through resolution, given a second request, earns +$3.11/sh over ≈0.86y; capturing the repricing earns +$3.64 in 0.13y. Time favours taking the repricing.</p></div></div>
 <table>
 <tr><th style="width:30%">Upside (short gains)</th><th class="n" style="width:18%">Size/sh</th><th style="width:34%">Downside (short loses)</th><th class="n">Size/sh</th></tr>
 <tr><td>Delay: second request or pull-and-refile</td><td class="n">+3.60 to +4.82</td><td>Faster completion: early termination, April close</td><td class="n">−0.29 to −0.47 held; ≈0 event</td></tr>
@@ -188,25 +186,28 @@ b.up { color: #1d6b3a; } b.dn { color: #a3271f; }
 <tr><td>Break, activist-supported (≈$57)</td><td class="n">+5 to +6</td><td>Overbid: topping bid at ≈$70</td><td class="n">−7.38</td></tr>
 <tr><td>Break, no activist ($50–52.50)</td><td class="n">+10 to +12</td><td>Borrow recall or fee spike (convertible hedgers compete)</td><td class="n">forced cover</td></tr>
 </table>
-<div class="cols"><div>
-<h3>Overall risks</h3>
+<div class="cols"><div><h3>Rate mechanics</h3>
 <ul>
-<li><b>The 2025 precedent repeats:</b> agencies grant early termination as for AvidXchange. Cost ≈$0; cover, do not hold.</li>
-<li><b>Corpay pre-empts</b> with a governance fix (no board seat, drops the 2030 call) before a second request.</li>
-<li><b>Macro:</b> risk-off widens spreads (helps); a strong tape lifts the break price (smaller payoff); rate cuts trim carry.</li>
-<li><b>Data gaps:</b> no Gartner/IDC shares; Corpay AP volume undisclosed; disclosure schedules omitted; borrow to confirm with the prime broker.</li>
-</ul>
-</div><div>
-<h3>Tripwires</h3>
+<li><b>Short proceeds:</b> $62.06 held as collateral earns a 3.63% rebate (benchmark less 0.25% borrow fee): $0.30/sh to 21 Jan, ≈$1.15/sh to a June close. This is what makes a clean outcome ≈free.</li>
+<li><b>Margin:</b> Reg T needs ≈$31/sh of equity, held in T-bills at 4.21%. It earns the risk-free rate either way and is not part of the edge.</li>
+<li><b>Leverage:</b> portfolio margin (≈15–20%) raises return on capital, not risk per share.</li>
+<li><b>Rates:</b> 100 bp lower costs ≈$0.30/sh held to June and ≈$0.20/sh on the event cover; higher rates help. BILL pays no dividend.</li>
+<li><b>Sizing:</b> ≈4% of NAV, so a $70 topping bid costs ≤50 bp of NAV; a second request then adds ≈25 bp of NAV.</li>
+</ul></div><div><h3>Tripwires</h3>
 <table>
 <tr><th>Event</th><th>When</th><th>Action</th></tr>
 <tr><td>BRZE HSR outcome</td><td>≈14 Dec</td><td>Recalibrate climate</td></tr>
 <tr><td>BILL HSR filed; FTC or DOJ</td><td>by 18 Dec</td><td>FTC (Corpay litigant since 2019): add</td></tr>
 <tr><td>Merger proxy: bidders, licences, governance</td><td>Dec–Jan</td><td>Update bump, remedy</td></tr>
 <tr><td>Early termination</td><td>before 19 Jan</td><td>Cover in full</td></tr>
-<tr><td>Second request</td><td>≈19 Jan</td><td>Cover half; hold half</td></tr>
+<tr><td>Second request</td><td>≈19 Jan</td><td>Cover if spread &gt;6.6%; else hold</td></tr>
 <tr><td>Rival bid; $65 calls bid</td><td>any</td><td>Cover</td></tr>
-</table>
-</div></div>
+</table><h3>Overall risks</h3>
+<ul>
+<li><b>The 2025 precedent repeats:</b> agencies grant early termination as for AvidXchange. Cost ≈$0; cover, do not hold.</li>
+<li><b>Corpay pre-empts</b> with a governance fix (no board seat, drops the 2030 call) before a second request.</li>
+<li><b>Macro:</b> risk-off widens spreads (helps); a strong tape lifts the break price (smaller payoff); rate cuts trim carry.</li>
+<li><b>Data gaps:</b> no Gartner/IDC shares; disclosure schedules omitted; borrow to confirm.</li>
+</ul></div></div>
 <div class="src">Sources: BILL 8-K and EX-2.1 (20 Nov 2026); Corpay 10-K FY2024–25, 10-Q Q3 2026; AvidXchange 10-K FY2021–24; FTC/DOJ HSR Annual Reports FY2024–25; Dechert DAMITT 2025 annual review; MLex on 2025 settlements; EVO 8-K (Mar 2023); S&amp;P (Bottomline close); PYMNTS (Billtrust close). Probabilities and P&amp;L: outcome tree at $62.06, T-bill 4.21%, rebate 3.63%. ML model shown as a cross-check only.</div>
 </body></html>
